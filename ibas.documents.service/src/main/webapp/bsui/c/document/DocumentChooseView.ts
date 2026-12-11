@@ -96,13 +96,19 @@ namespace documents {
                                 }),
                             }),
                             new sap.extension.table.DataColumn("", {
-                                label: ibas.i18n.prop("bo_document_remarks"),
-                                template: new sap.extension.m.Text("", {
-                                }).bindProperty("bindingValue", {
-                                    path: "remarks",
+                                label: ibas.i18n.prop("bo_document_organization"),
+                                template: new sap.extension.m.OrganizationText("", {}).bindProperty("bindingValue", {
+                                    path: "organization",
                                     type: new sap.extension.data.Alphanumeric()
-                                }),
-                                width: "20rem",
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_document_reference1"),
+                                template: new sap.extension.m.Text("", {}).bindProperty("bindingValue", { path: "reference1", type: new sap.extension.data.Alphanumeric() })
+                            }),
+                            new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_document_reference2"),
+                                template: new sap.extension.m.Text("", {}).bindProperty("bindingValue", { path: "reference2", type: new sap.extension.data.Alphanumeric() })
                             }),
                         ],
                         nextDataSet(event: sap.ui.base.Event): void {
